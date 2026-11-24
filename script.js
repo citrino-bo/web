@@ -513,14 +513,26 @@ document.addEventListener('DOMContentLoaded', function() {
         let tipo = 'todos';
         let operacion = 'todas';
 
+        // Un botón puede cubrir más de un tipo de la base: Comercial suma locales y oficinas.
+        const TIPOS = {
+            casa: ['casa'],
+            departamento: ['departamento'],
+            terreno: ['terreno'],
+            comercial: ['local_comercial', 'oficina'],
+            industrial: ['galpon']
+        };
+
         function contar(celda) {
             const n = Number(celda.n) || 0;
             if (!n) return 0;
             if (tipo === 'todos' && operacion === 'todas') return n;
-            if (tipo !== 'todos' && operacion !== 'todas') {
-                return Math.round(n * (Number(celda[tipo]) / n) * (Number(celda[operacion]) / n));
-            }
-            return Number(celda[tipo === 'todos' ? operacion : tipo]) || 0;
+            if (tipo === 'todos') return Number(celda[operacion]) || 0;
+            const claves = TIPOS[tipo] || [tipo];
+            const base = claves.reduce(function(suma, clave) {
+                return suma + (Number(celda[clave]) || 0);
+            }, 0);
+            if (operacion === 'todas') return base;
+            return Math.round(base * (Number(celda[operacion]) / n));
         }
 
         // El globo suma las propiedades de sus celdas: muestra inmuebles, no puntos en el mapa.
@@ -618,7 +630,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             };
 
-            const ETIQUETAS = { casa: 'Casa', departamento: 'Depto', terreno: 'Terreno', venta: 'Venta', alquiler: 'Alquiler', anticretico: 'Anticrético' };
+            const ETIQUETAS = { casa: 'Casa', departamento: 'Depto', terreno: 'Terreno', local_comercial: 'Local comercial', oficina: 'Oficina', galpon: 'Galpón', venta: 'Venta', alquiler: 'Alquiler', anticretico: 'Anticrético' };
 
             const orden = function(obj) {
                 return Object.keys(obj)

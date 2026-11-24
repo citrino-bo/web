@@ -11,7 +11,7 @@ with p as (
   from oro.anuncios
   where estado = 'activo'
     and geom is not null
-    and tipo_propiedad in ('casa', 'departamento', 'terreno')
+    and tipo_propiedad in ('casa', 'departamento', 'terreno', 'local_comercial', 'oficina', 'galpon')
     and operacion in ('venta', 'alquiler', 'anticretico')
 ),
 proyecto as (

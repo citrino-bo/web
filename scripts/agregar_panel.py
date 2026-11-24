@@ -57,7 +57,7 @@ def main() -> None:
     # Red de seguridad: el total publicado nunca puede reconstruir el total real.
     ocultas = sum(n for (i, j), n in celdas.items() if n < K)
 
-    claves = ("venta", "alquiler", "anticretico", "casa", "departamento", "terreno")
+    claves = ("venta", "alquiler", "anticretico", "casa", "departamento", "terreno", "local_comercial", "oficina", "galpon")
     grilla = [
         {
             "lat": round((i + 0.5) * CELDA, 4),

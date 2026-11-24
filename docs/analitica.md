@@ -29,3 +29,4 @@ Los eventos de `script.js` suman `page` con el nombre de la página. El pageview
 - `accion` en `menu`: `abre`, `cierra`
 - `accion` en `marquesina`: `pausa`, `reanuda`
 - `accion` en `mapa`: `carga`, `filtro`, `cluster`, `error`, `zoom`; `nivel` en `zoom`: `pais`, `departamento`, `ciudad`, `detalle`
+- `tipo` en `mapa` (filtro): `todos`, `casa`, `departamento`, `terreno`, `comercial`, `industrial`; `operacion`: `todas`, `venta`, `alquiler`, `anticretico`

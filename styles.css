@@ -2689,7 +2689,7 @@ a.empresa:hover .empresa-nombre {
 
     .filtro-grupo {
         width: 100%;
-        overflow-x: auto;
+        flex-wrap: wrap;
     }
 }
 
